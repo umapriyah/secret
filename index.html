@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Best Friend Investigation 💗</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe6f2, #f4e6ff, #e6f4ff);
+    min-height: 100vh;
+    color: #4a3548;
+    overflow-x: hidden;
+}
+
+/* PAGE */
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 30px 20px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.page.active {
+    display: flex;
+}
+
+/* CONTAINER */
+
+.container {
+    width: 100%;
+    max-width: 750px;
+    background: rgba(255,255,255,0.78);
+    backdrop-filter: blur(12px);
+    border-radius: 30px;
+    padding: 40px 30px;
+    box-shadow: 0 15px 40px rgba(130, 80, 120, 0.15);
+    animation: appear 0.6s ease;
+}
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* TEXT */
+
+.emoji {
+    font-size: 70px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 35px;
+    color: #d85b91;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 27px;
+    color: #c65389;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.small {
+    font-size: 13px;
+    color: #8a7185;
+}
+
+/* BUTTONS */
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 13px 25px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 8px;
+    transition: 0.25s;
+}
+
+.primary {
+    background: #e96b9e;
+    color: white;
+    box-shadow: 0 7px 15px rgba(233,107,158,0.25);
+}
+
+.primary:hover {
+    transform: translateY(-3px) scale(1.03);
+}
+
+.secondary {
+    background: #f4d7e6;
+    color: #9c4f72;
+}
+
+.secondary:hover {
+    transform: translateY(-3px);
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    font-size: 20px;
+    animation: float 7s linear infinite;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+@keyframes float {
+
+    from {
+        transform: translateY(110vh) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(-10vh) rotate(360deg);
+    }
+
+}
+
+/* QUESTION */
+
+.question-number {
+    color: #d85b91;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.options {
+    display: grid;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.option {
+    width: 100%;
+    background: white;
+    border: 2px solid #f1d3e1;
+    color: #5c4557;
+    padding: 15px;
+    border-radius: 18px;
+    margin: 0;
+}
+
+.option:hover {
+    background: #fff0f7;
+    border-color: #e88eb2;
+    transform: translateY(-2px);
+}
+
+/* PROGRESS */
+
+.progress-container {
+    width: 100%;
+    height: 9px;
+    background: #f1dce8;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    width: 20%;
+    background: #e96b9e;
+    border-radius: 20px;
+    transition: 0.4s;
+}
+
+/* RESULT */
+
+.score {
+    font-size: 55px;
+    font-weight: 800;
+    color: #e05291;
+    margin: 15px 0;
+}
+
+.result-box {
+    background: #fff4f9;
+    border-radius: 20px;
+    padding: 25px;
+    margin: 20px 0;
+}
+
+.stamp {
+    display: inline-block;
+    border: 3px dashed #e96b9e;
+    padding: 12px 20px;
+    border-radius: 15px;
+    color: #d24e88;
+    font-weight: 800;
+    transform: rotate(-3deg);
+    margin: 15px;
+}
+
+/* BOYFRIEND PAGE */
+
+.boyfriend-box {
+    background: linear-gradient(135deg, #fff1f7, #f8efff);
+    border-radius: 25px;
+    padding: 30px;
+    margin-top: 20px;
+}
+
+.big-no {
+    font-size: 55px;
+    font-weight: 800;
+    color: #e05291;
+}
+
+.fact {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    margin: 10px 0;
+}
+
+/* MEMORIES */
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.memory {
+    background: #fff5fa;
+    border-radius: 20px;
+    padding: 25px 15px;
+}
+
+.memory span {
+    font-size: 40px;
+}
+
+.memory h3 {
+    margin: 10px 0 5px;
+    color: #cc5689;
+}
+
+/* FINAL */
+
+.final-message {
+    background: linear-gradient(135deg, #fff0f7, #f5efff);
+    padding: 30px;
+    border-radius: 25px;
+    margin-top: 20px;
+}
+
+.signature {
+    margin-top: 25px;
+    font-weight: 700;
+    color: #d4528b;
+    font-size: 18px;
+}
+
+/* CONFETTI */
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    font-size: 20px;
+    animation: fall 3s linear forwards;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+@keyframes fall {
+
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 30px 20px;
+        border-radius: 25px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    .emoji {
+        font-size: 55px;
+    }
+
+    .memory-grid {
+        grid-template-columns: 1fr;
+    }
+
+    button {
+        width: 90%;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- FLOATING HEARTS -->
+
+<div class="heart" style="left:5%; animation-delay:0s;">💗</div>
+<div class="heart" style="left:20%; animation-delay:2s;">✨</div>
+<div class="heart" style="left:40%; animation-delay:4s;">💖</div>
+<div class="heart" style="left:65%; animation-delay:1s;">🌸</div>
+<div class="heart" style="left:85%; animation-delay:3s;">💕</div>
+
+
+<!-- ========================= -->
+<!-- PAGE 1 -->
+<!-- ========================= -->
+
+<section class="page active" id="page1">
+
+<div class="container">
+
+<div class="emoji">🚨</div>
+
+<h1>VERY IMPORTANT NOTICE</h1>
+
+<p>
+You have been selected for a very serious investigation.
+</p>
+
+<p>
+The investigation is about...
+</p>
+
+<h2>YOU. 👀</h2>
+
+<p>
+Before entering this highly confidential website,
+you must answer one very important question.
+</p>
+
+<p>
+<strong>Are you actually my best friend?</strong> 😐
+</p>
+
+<button class="primary" onclick="startQuiz()">
+Obviously I am 😌
+</button>
+
+<button class="secondary" onclick="noBestie()">
+No 😈
+</button>
+
+<p class="small">
+⚠️ Choose carefully. Your answer may affect our friendship.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- PAGE 2 - NO RESPONSE -->
+<!-- ========================= -->
+
+<section class="page" id="page2">
+
+<div class="container">
+
+<div class="emoji">😐</div>
+
+<h2>WOW.</h2>
+
+<p>
+After everything we've been through...
+</p>
+
+<p>
+<strong>THIS is how you choose to answer?</strong>
+</p>
+
+<p>
+Okay.
+I will remember this. 🙂
+</p>
+
+<p>
+Honestly, I'm disappointed. Very disappointed.
+</p>
+
+<p>
+But fine... I'll give you ONE more chance. 😭
+</p>
+
+<button class="primary" onclick="startQuiz()">
+Fine fine... I am your best friend 😭
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- PAGE 3 - QUIZ -->
+<!-- ========================= -->
+
+<section class="page" id="quizPage">
+
+<div class="container">
+
+<div class="progress-container">
+<div class="progress" id="progress"></div>
+</div>
+
+<div id="questionArea"></div>
+
+</div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- PAGE 4 - RESULT -->
+<!-- ========================= -->
+
+<section class="page" id="resultPage">
+
+<div class="container">
+
+<div class="emoji">🏆</div>
+
+<h1>RESULTS ARE IN!</h1>
+
+<p>
+After a highly scientific investigation...
+</p>
+
+<div class="score" id="score">
+100%
+</div>
+
+<div class="stamp">
+OFFICIALLY BEST FRIEND
+</div>
+
+<div class="result-box">
+
+<h2>Congratulations 🎉</h2>
+
+<p>
+You have successfully passed the
+<strong>Best Friend Examination™</strong>.
+</p>
+
+<p>
+Your friendship certificate has been approved.
+Unfortunately, it is <strong>PERMANENT.</strong> 😭
+</p>
+
+<p>
+There is no cancellation button.<br>
+No refund.<br>
+No exchange.
+</p>
+
+<p>
+<strong>
+You're stuck with me. 🥰
+</strong>
+</p>
+
+</div>
+
+<button class="primary" onclick="showPage(4)">
+Wait... what's next? 👀
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- PAGE 5 - BOYFRIEND STORY -->
+<!-- ========================= -->
+
+<section class="page" id="boyfriendPage">
+
+<div class="container">
+
+<div class="emoji">🤭</div>
+
+<h1>IMPORTANT INFORMATION</h1>
+
+<p>
+Before we continue, I need to tell you something.
+</p>
+
+<div class="boyfriend-box">
+
+<h2>
+I made a website for my boyfriend too. 🥰
+</h2>
+
+<div class="fact">
+I spent time making it. ✅
+</div>
+
+<div class="fact">
+I made it cute. ✅
+</div>
+
+<div class="fact">
+I put effort into it. ✅
+</div>
+
+<div class="fact">
+Did he actually see it?
+</div>
+
+<div class="big-no">
+NO. 😭
+</div>
+
+<p>
+So...
+</p>
+
+<p>
+<strong>
+Congratulations! You got your own website because apparently I have too much free time. 💀
+</strong>
+</p>
+
+</div>
+
+<p style="margin-top:25px;">
+And honestly...
+</p>
+
+<h2>
+At least YOU better open this one. 👁️👁️
+</h2>
+
+<button class="primary" onclick="showPage(5)">
+Okay okay... continue 😂
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- PAGE 6 - MEMORIES -->
+<!-- ========================= -->
+
+<section class="page" id="memoryPage">
+
+<div class="container">
+
+<div class="emoji">📸</div>
+
+<h1>US BEING US</h1>
+
+<p>
+A small collection of evidence proving that
+we have absolutely no idea how to behave normally. 😂
+</p>
+
+<div class="memory-grid">
+
+
+<div class="memory">
+
+<span>😂</span>
+
+<h3>Our Laughs</h3>
+
+<p>
+One look at each other and suddenly
+we're laughing for no reason.
+</p>
+
+</div>
+
+
+<div class="memory">
+
+<span>🤡</span>
+
+<h3>Our Nonsense</h3>
+
+<p>
+Literally calling each other mental
+and bodoh for no reason.
+</p>
+
+</div>
+
+
+<div class="memory">
+
+<span>🫶</span>
+
+<h3>Our Memories</h3>
+
+<p>
+Some moments are too precious to explain.
+</p>
+
+</div>
+
+
+<div class="memory">
+
+<span>💗</span>
+
+<h3>Our Friendship</h3>
+
+<p>
+Somehow you became one of my favourite people.
+</p>
+
+</div>
+
+
+</div>
+
+
+<p style="margin-top:25px;">
+
+<strong>
+And yes, I would still choose you again. 🥹
+</strong>
+
+</p>
+
+
+<button class="primary" onclick="showPage(6)">
+One last thing 💌
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- PAGE 7 - FINAL MESSAGE -->
+<!-- ========================= -->
+
+<section class="page" id="finalPage">
+
+<div class="container">
+
+<div class="emoji">💌</div>
+
+<h1>ONE LAST MESSAGE</h1>
+
+<div class="final-message">
+
+<p>
+My Dear Azhagiii,
+</p>
+
+<p>
+I know I annoy you.
+</p>
+
+<p>
+You annoy me too.
+</p>
+
+<p>
+Sometimes we probably wonder why we are even friends. 😂
+</p>
+
+<p>
+But honestly, I'm really grateful that life gave me
+someone like you.
+</p>
+
+<p>
+Thank you for listening to my nonsense,
+laughing with me,
+putting up with me,
+and being there through all the random moments.
+</p>
+
+<p>
+No matter how much we fight,
+how stupid our conversations become,
+or how many times we say
+<strong>"I'm done with you"</strong>...
+</p>
+
+<h2>
+We're probably still going to be best friends tomorrow. 😭💗
+</h2>
+
+<p>
+So unfortunately...
+</p>
+
+<h2>
+You're stuck with me forever. 🫶
+</h2>
+
+<div class="signature">
+— Your annoying best friend 💗
+</div>
+
+</div>
+
+<button class="primary" onclick="celebrate()">
+Okay, now smile 😌✨
+</button>
+
+</div>
+
+</section>
+
+
+
+<script>
+
+/* =====================================
+   QUESTIONS
+===================================== */
+
+const questions = [
+
+{
+    question: "Who is more annoying? 😭",
+
+    options: [
+        "Me 😇",
+        "You 🤡",
+        "Both of us, unfortunately"
+    ]
+},
+
+{
+    question: "If I disappear for 3 days, what would you do? 👀",
+
+    options: [
+        "Call me 📞",
+        "Text me 500 times 📱",
+        "Enjoy the peace 😂",
+        "Assume I'm dead 💀"
+    ]
+},
+
+{
+    question: "Who would survive longer without the other? 🤔",
+
+    options: [
+        "Me 😌",
+        "You 😭",
+        "Neither. We're both useless."
+    ]
+},
+
+{
+    question: "Be honest... who starts most of the nonsense? 🤡",
+
+    options: [
+        "Me",
+        "You",
+        "Let's not expose anyone here 💀"
+    ]
+},
+
+{
+    question: "How much do you love me? 🥹",
+
+    options: [
+        "0% 😐",
+        "50% 🙂",
+        "100% 💗",
+        "Enough to tolerate your stupidity ❤️"
+    ]
+}
+
+];
+
+
+let currentQuestion = 0;
+let answers = [];
+
+
+/* =====================================
+   PAGE NAVIGATION
+===================================== */
+
+function showPage(number) {
+
+    document.querySelectorAll(".page").forEach(page => {
+
+        page.classList.remove("active");
+
+    });
+
+
+    const pages = [
+
+        "page1",
+        "page2",
+        "quizPage",
+        "resultPage",
+        "boyfriendPage",
+        "memoryPage",
+        "finalPage"
+
+    ];
+
+
+    document.getElementById(pages[number])
+        .classList.add("active");
+
+
+    window.scrollTo({
+
+        top: 0,
+        behavior: "smooth"
+
+    });
+
+}
+
+
+/* =====================================
+   START QUIZ
+===================================== */
+
+function startQuiz() {
+
+    currentQuestion = 0;
+
+    answers = [];
+
+    showPage(2);
+
+    loadQuestion();
+
+}
+
+
+/* =====================================
+   NO BUTTON
+===================================== */
+
+function noBestie() {
+
+    showPage(1);
+
+}
+
+
+/* =====================================
+   LOAD QUESTION
+===================================== */
+
+function loadQuestion() {
+
+    const q = questions[currentQuestion];
+
+    const area =
+        document.getElementById("questionArea");
+
+
+    area.innerHTML = `
+
+        <div class="question-number">
+
+            QUESTION ${currentQuestion + 1}
+            OF ${questions.length}
+
+        </div>
+
+
+        <h2>
+            ${q.question}
+        </h2>
+
+
+        <div class="options">
+
+            ${q.options.map((option, index) => `
+
+                <button
+                    class="option"
+                    onclick="answerQuestion(${index})">
+
+                    ${option}
+
+                </button>
+
+            `).join("")}
+
+        </div>
+
+    `;
+
+
+    const progress =
+        ((currentQuestion + 1)
+        / questions.length) * 100;
+
+
+    document.getElementById("progress")
+        .style.width = progress + "%";
+
+}
+
+
+/* =====================================
+   ANSWER QUESTION
+===================================== */
+
+function answerQuestion(index) {
+
+    answers.push(index);
+
+
+    if (currentQuestion < questions.length - 1) {
+
+        currentQuestion++;
+
+        loadQuestion();
+
+    }
+
+    else {
+
+        showResult();
+
+    }
+
+}
+
+
+/* =====================================
+   SHOW RESULT
+===================================== */
+
+function showResult() {
+
+    document.getElementById("score")
+        .innerText = "100%";
+
+
+    showPage(3);
+
+
+    setTimeout(() => {
+
+        createConfetti();
+
+    }, 300);
+
+}
+
+
+/* =====================================
+   CONFETTI
+===================================== */
+
+function createConfetti() {
+
+    const items = [
+
+        "💗",
+        "💕",
+        "💖",
+        "✨",
+        "🎀",
+        "🌸",
+        "🥳",
+        "🎉"
+
+    ];
+
+
+    for (let i = 0; i < 40; i++) {
+
+        const confetti =
+            document.createElement("div");
+
+
+        confetti.className =
+            "confetti";
+
+
+        confetti.innerText =
+            items[
+                Math.floor(
+                    Math.random() * items.length
+                )
+            ];
+
+
+        confetti.style.left =
+            Math.random() * 100 + "vw";
+
+
+        confetti.style.animationDuration =
+            (2 + Math.random() * 2) + "s";
+
+
+        confetti.style.fontSize =
+            (15 + Math.random() * 20) + "px";
+
+
+        document.body.appendChild(confetti);
+
+
+        setTimeout(() => {
+
+            confetti.remove();
+
+        }, 4000);
+
+    }
+
+}
+
+
+/* =====================================
+   FINAL CELEBRATION
+===================================== */
+
+function celebrate() {
+
+    createConfetti();
+
+
+    setTimeout(() => {
+
+        alert(
+
+            "🎉 CONGRATULATIONS BESTIE! 🎉\n\n" +
+
+            "You have officially been sentenced " +
+            "to a lifetime of friendship with me. 😂💗\n\n" +
+
+            "No escape. Sorry."
+
+        );
+
+    }, 500);
+
+}
+
+</script>
+
+</body>
+</html>
